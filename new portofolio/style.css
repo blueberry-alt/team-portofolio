@@ -646,7 +646,7 @@ body.dark .header.scrolled {
 
 }
 
-
+.nav-link:hover::after,
 .nav-link.active::after {
 
     width: 100%;
