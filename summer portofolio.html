@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         BASIC META TAGS
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Professional portfolio showcasing web development projects, skills, education and contact information.">
+
+    <meta name="keywords"
+          content="Portfolio, HTML, CSS, Web Developer, Student, Projects">
+
+    <meta name="author"
+          content="Rejina Napit">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <title>Rejina Napit| Portfolio</title>
+
+    <!-- ==========================================
+         INTERNAL CSS
+         (Everything stays inside this HTML file)
+    =========================================== -->
+
+    <style>
+
+        /* ===========================
+           GOOGLE FONT FALLBACK
+        ============================ */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            font-family:Arial, Helvetica, sans-serif;
+
+            background:#fff8fb;
+
+            color:#444;
+
+            line-height:1.7;
+
+            overflow-x:hidden;
+
+        }
+
+        img{
+
+            max-width:100%;
+
+            display:block;
+
+        }
+
+        a{
+
+            text-decoration:none;
+
+            color:inherit;
+
+        }
+
+        ul{
+
+            list-style:none;
+
+        }
+
+        /* ===========================
+              COLOR VARIABLES
+        ============================ */
+
+        :root{
+
+            --primary:#f8bfd3;
+
+            --secondary:#ffdbe8;
+
+            --light:#fff8fb;
+
+            --white:#ffffff;
+
+            --dark:#444;
+
+            --shadow:0 10px 25px rgba(0,0,0,.08);
+
+            --radius:20px;
+
+        }
+
+        /* ===========================
+                HEADER
+        ============================ */
+
+        header{
+
+            position:fixed;
+
+            top:0;
+
+            width:100%;
+
+            background:rgba(255,255,255,.95);
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:0 2px 12px rgba(0,0,0,.05);
+
+            z-index:999;
+
+        }
+
+        nav{
+
+            width:90%;
+
+            max-width:1200px;
+
+            margin:auto;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:18px 0;
+
+        }
+
+        .logo{
+
+            font-size:28px;
+
+            font-weight:bold;
+
+            color:#ff7aa8;
+
+            letter-spacing:1px;
+
+        }
+
+        nav ul{
+
+            display:flex;
+
+            gap:30px;
+
+        }
+
+        nav ul li a{
+
+            font-weight:600;
+
+            transition:.3s;
+
+        }
+
+        nav ul li a:hover{
+
+            color:#ff7aa8;
+
+        }
+
+        /* ===========================
+             HERO SECTION
+        ============================ */
+
+        .hero{
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:120px 8% 60px;
+
+            gap:80px;
+
+            flex-wrap:wrap;
+
+        }
+
+        .hero-text{
+
+            flex:1;
+
+            min-width:320px;
+
+            animation:fadeLeft 1.2s;
+
+        }
+
+        .hero-text h1{
+
+            font-size:55px;
+
+            color:#ff78a8;
+
+            margin-bottom:15px;
+
+        }
+
+        .hero-text h2{
+
+            color:#666;
+
+            margin-bottom:20px;
+
+            font-weight:normal;
+
+        }
+
+        .hero-text p{
+
+            margin-bottom:35px;
+
+        }
+
+        .btn{
+
+            display:inline-block;
+
+            padding:15px 35px;
+
+            background:var(--primary);
+
+            color:#fff;
+
+            border-radius:40px;
+
+            transition:.4s;
+
+            font-weight:bold;
+
+        }
+
+        .btn:hover{
+
+            transform:translateY(-5px);
+
+            background:#ff8cb5;
+
+        }
+
+        .hero-image{
+
+            flex:1;
+
+            display:flex;
+
+            justify-content:center;
+
+            min-width:320px;
+
+            animation:fadeRight 1.2s;
+
+        }
+
+        .hero-image img{
+
+            width:340px;
+
+            height:340px;
+
+            object-fit:cover;
+
+            border-radius:50%;
+
+            border:8px solid white;
+
+            box-shadow:var(--shadow);
+
+            transition:.5s;
+
+        }
+
+        .hero-image img:hover{
+
+            transform:scale(1.05) rotate(2deg);
+
+        }
+
+        /* ===========================
+               SECTIONS
+        ============================ */
+
+        section{
+
+            padding:90px 8%;
+
+        }
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:60px;
+
+        }
+
+        .title h2{
+
+            color:#ff7aa8;
+
+            font-size:38px;
+
+        }
+
+        .title p{
+
+            margin-top:10px;
+
+            color:#666;
+
+        }
+
+        /* ===========================
+             ABOUT SECTION
+        ============================ */
+
+        .about-container{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+            gap:40px;
+
+            align-items:center;
+
+        }
+
+        .about-card{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:var(--radius);
+
+            box-shadow:var(--shadow);
+
+            transition:.4s;
+
+        }
+
+        .about-card:hover{
+
+            transform:translateY(-10px);
+
+        }
+
+        .about-card h3{
+
+            color:#ff7aa8;
+
+            margin-bottom:20px;
+
+        }
+
+        /* ===========================
+              PROJECTS
+        ============================ */
+
+        .projects{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+            gap:35px;
+
+        }
+
+        .project-card{
+
+            background:white;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            box-shadow:var(--shadow);
+
+            transition:.4s;
+
+            cursor:pointer;
+
+        }
+
+        .project-card:hover{
+
+            transform:translateY(-12px);
+
+        }
+
+        .project-image{
+
+            height:220px;
+
+            background:linear-gradient(
+                135deg,
+                #ffd6e6,
+                #ffeef5
+            );
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:60px;
+
+        }
+
+        .project-content{
+
+            padding:30px;
+
+        }
+
+        .project-content h3{
+
+            color:#ff7aa8;
+
+            margin-bottom:15px;
+
+        }
+
+        .project-content p{
+
+            margin-bottom:25px;
+
+        }
+
+        .project-btn{
+
+            display:inline-block;
+
+            padding:12px 24px;
+
+            border-radius:30px;
+
+            background:#ffd1e3;
+
+            transition:.3s;
+
+        }
+
+        .project-btn:hover{
+
+            background:#ff8db7;
+
+            color:white;
+
+        }
+
+        /* ===========================
+              SKILLS
+        ============================ */
+
+        .skills{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+            gap:25px;
+
+        }
+
+        .skill-card{
+
+            background:white;
+
+            text-align:center;
+
+            padding:35px;
+
+            border-radius:20px;
+
+            box-shadow:var(--shadow);
+
+            transition:.4s;
+
+        }
+
+        .skill-card:hover{
+
+            transform:translateY(-10px);
+
+            background:#fff0f6;
+
+        }
+
+        .skill-card h3{
+
+            margin-top:20px;
+
+            color:#ff7aa8;
+
+        }
+
+        .skill-icon{
+
+            font-size:55px;
+
+        }
+                /* ===========================
+              CONTACT SECTION
+        ============================ */
+
+        .contact-container{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+            gap:40px;
+
+            align-items:start;
+
+        }
+
+        .contact-info{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:var(--radius);
+
+            box-shadow:var(--shadow);
+
+        }
+
+        .contact-info h3{
+
+            color:#ff7aa8;
+
+            margin-bottom:20px;
+
+        }
+
+        .contact-info p{
+
+            margin-bottom:15px;
+
+        }
+
+        .contact-form{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:var(--radius);
+
+            box-shadow:var(--shadow);
+
+        }
+
+        .contact-form form{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:20px;
+
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+
+            padding:15px;
+
+            border:2px solid #ffd6e6;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            outline:none;
+
+            transition:.3s;
+
+            width:100%;
+
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus{
+
+            border-color:#ff7aa8;
+
+            box-shadow:0 0 10px rgba(255,122,168,.2);
+
+        }
+
+        .contact-form textarea{
+
+            min-height:160px;
+
+            resize:vertical;
+
+        }
+
+        .contact-form button{
+
+            border:none;
+
+            background:var(--primary);
+
+            color:white;
+
+            padding:15px;
+
+            font-size:17px;
+
+            font-weight:bold;
+
+            border-radius:40px;
+
+            cursor:pointer;
+
+            transition:.3s;
+
+        }
+
+        .contact-form button:hover{
+
+            background:#ff8cb5;
+
+            transform:translateY(-4px);
+
+        }
+
+        /* ===========================
+                 FOOTER
+        ============================ */
+
+        footer{
+
+            background:#ffdbe8;
+
+            text-align:center;
+
+            padding:30px;
+
+            margin-top:60px;
+
+        }
+
+        footer p{
+
+            color:#555;
+
+        }
+
+        /* ===========================
+              ACCESSIBILITY
+        ============================ */
+
+        a:focus,
+        button:focus,
+        input:focus,
+        textarea:focus{
+
+            outline:3px solid #ff7aa8;
+
+            outline-offset:4px;
+
+        }
+
+        /* ===========================
+               ANIMATIONS
+        ============================ */
+
+        @keyframes fadeLeft{
+
+            from{
+
+                opacity:0;
+
+                transform:translateX(-60px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateX(0);
+
+            }
+
+        }
+
+        @keyframes fadeRight{
+
+            from{
+
+                opacity:0;
+
+                transform:translateX(60px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateX(0);
+
+            }
+
+        }
+
+        @keyframes fadeUp{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(40px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+
+            }
+
+        }
+
+        section{
+
+            animation:fadeUp 1s ease;
+
+        }
+
+        /* ===========================
+             RESPONSIVE DESIGN
+        ============================ */
+
+        @media(max-width:900px){
+
+            nav{
+
+                flex-direction:column;
+
+                gap:15px;
+
+            }
+
+            nav ul{
+
+                flex-wrap:wrap;
+
+                justify-content:center;
+
+            }
+
+            .hero{
+
+                text-align:center;
+
+            }
+
+            .hero-text h1{
+
+                font-size:42px;
+
+            }
+
+        }
+
+        @media(max-width:600px){
+
+            .hero-text h1{
+
+                font-size:34px;
+
+            }
+
+            .title h2{
+
+                font-size:30px;
+
+            }
+
+            .hero-image img{
+
+                width:260px;
+
+                height:260px;
+
+            }
+
+            .project-image{
+
+                height:170px;
+
+            }
+
+        }
+
+/* ==========================================
+   𖦹 FLOATING SWIRL STICKERS
+========================================== */
+
+.spiral-stickers {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.spiral {
+    position: absolute;
+    font-size: 55px;
+    color: #f4a9c4;
+    opacity: 0.7;
+    font-family: "Times New Roman", serif;
+    animation: swirlFloat 6s ease-in-out infinite;
+}
+
+/* Different stickers */
+
+.spiral:nth-child(1) {
+    top: 15%;
+    left: 6%;
+    font-size: 45px;
+    color: #d29b8b;
+    animation-delay: 0s;
+}
+
+.spiral:nth-child(2) {
+    top: 28%;
+    right: 8%;
+    font-size: 35px;
+    color: #f3a8c2;
+    animation-delay: 1s;
+}
+
+.spiral:nth-child(3) {
+    top: 45%;
+    left: 4%;
+    font-size: 65px;
+    color: #ffffff;
+    animation-delay: 2s;
+}
+
+.spiral:nth-child(4) {
+    top: 58%;
+    right: 5%;
+    font-size: 50px;
+    color: #c99586;
+    animation-delay: 3s;
+}
+
+.spiral:nth-child(5) {
+    top: 75%;
+    left: 15%;
+    font-size: 32px;
+    color: #f5b2ca;
+    animation-delay: 1.5s;
+}
+
+.spiral:nth-child(6) {
+    top: 82%;
+    right: 18%;
+    font-size: 60px;
+    color: #d5a092;
+    animation-delay: 2.5s;
+}
+
+.spiral:nth-child(7) {
+    top: 12%;
+    right: 28%;
+    font-size: 30px;
+    color: #ffffff;
+    animation-delay: 4s;
+}
+
+.spiral:nth-child(8) {
+    top: 38%;
+    right: 20%;
+    font-size: 42px;
+    color: #f3a6c0;
+    animation-delay: 3.5s;
+}
+
+
+/* Floating movement */
+
+@keyframes swirlFloat {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(15deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+}
+    </style>
+
+</head>
+
+<body>
+
+<div class="spiral-stickers" aria-hidden="true">
+
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+    <span class="spiral">𖦹</span>
+
+</div>
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header>
+
+<nav>
+
+<a href="#" class="logo">
+Rejina's Portfolio
+</a>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+
+<li><a href="#about">About</a></li>
+
+<li><a href="#projects">Projects</a></li>
+
+<li><a href="#skills">Skills</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- ==========================================
+     MAIN CONTENT
+========================================== -->
+
+<main>
+
+<!-- ==========================================
+     HERO SECTION
+========================================== -->
+
+<section
+class="hero"
+id="home">
+
+<div class="hero-text">
+
+<h1>
+Hi, I'm Rejina Napit
+</h1>
+
+<h2>
+Web Developer & Student
+</h2>
+
+<p>
+
+Welcome to my portfolio.
+
+I enjoy creating beautiful,
+responsive websites using
+HTML and CSS while learning
+modern web development.
+
+</p>
+
+<a href="#projects"
+class="btn">
+
+View My Work
+
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img
+src="profile.jpg"
+alt="Portrait of Your Name">
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     ABOUT SECTION
+========================================== -->
+
+<section id="about">
+
+<div class="title">
+
+<h2>About Me</h2>
+
+<p>
+A quick introduction about me.
+</p>
+
+</div>
+
+<div class="about-container">
+
+<article class="about-card">
+
+<h3>
+Who Am I?
+</h3>
+
+<p>
+
+I am a passionate web development student
+who enjoys designing clean, modern,
+responsive websites with accessibility
+and user experience in mind.
+
+</p>
+
+</article>
+
+<article class="about-card">
+
+<h3>
+Education
+</h3>
+
+<p>
+
+Currently studying computing while
+improving my skills in HTML, CSS,
+Python, Java and modern web design.
+
+</p>
+
+</article>
+
+<article class="about-card">
+
+<h3>
+Goals
+</h3>
+
+<p>
+
+My goal is to become a professional
+full-stack developer by continually
+building projects and learning new
+technologies.
+
+</p>
+
+</article>
+
+</div>
+
+</section>
+<!-- ==========================================
+     PROJECTS SECTION
+========================================== -->
+
+<section id="projects">
+
+    <div class="title">
+
+        <h2>My Projects</h2>
+
+        <p>
+            Some of the projects I have created while learning web development.
+        </p>
+
+    </div>
+
+    <div class="projects">
+
+        <!-- Project Card 1 -->
+        <article class="project-card">
+
+            <div class="project-image">
+                💻
+            </div>
+
+            <div class="project-content">
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    A modern responsive portfolio website built using only
+                    HTML and CSS with smooth animations, semantic HTML,
+                    accessibility, and responsive layouts.
+                </p>
+
+                <a href="#home"
+                   class="project-btn"
+                   aria-label="View Personal Portfolio project">
+                    View Project
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="project-card">
+
+            <div class="project-image">
+                🏥
+            </div>
+
+            <div class="project-content">
+
+                <h3>MedStore Inventory</h3>
+
+                <p>
+                    A Python inventory management system capable of handling
+                    medicine stock, billing, invoices, discounts, and inventory
+                    updates through a menu-driven interface.
+                </p>
+
+                <a href="#"
+                   class="project-btn"
+                   aria-label="MedStore Inventory project">
+                    View Project
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="project-card">
+
+            <div class="project-image">
+                🤖
+            </div>
+
+            <div class="project-content">
+
+                <h3>AI Subscription Manager</h3>
+
+                <p>
+                    Java Swing desktop application for managing AI
+                    subscriptions using object-oriented programming,
+                    inheritance, polymorphism, serialization,
+                    and graphical user interfaces.
+                </p>
+
+                <a href="#"
+                   class="project-btn"
+                   aria-label="AI Subscription Manager project">
+                    View Project
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- Project Card 4 -->
+        <article class="project-card">
+
+            <div class="project-image">
+                🚦
+            </div>
+
+            <div class="project-content">
+
+                <h3>Smart Street Light</h3>
+
+                <p>
+                    IoT project using sensors and a microcontroller
+                    to automate street lighting based on environmental
+                    conditions while reducing energy consumption.
+                </p>
+
+                <a href="#"
+                   class="project-btn"
+                   aria-label="Smart Street Light project">
+                    View Project
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SKILLS SECTION
+========================================== -->
+
+<section id="skills">
+
+    <div class="title">
+
+        <h2>My Skills</h2>
+
+        <p>
+            Technologies and programming languages I am learning.
+        </p>
+
+    </div>
+
+    <div class="skills">
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                🌐
+            </div>
+
+            <h3>HTML5</h3>
+
+            <p>
+                Creating semantic and accessible web pages.
+            </p>
+
+        </article>
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                🎨
+            </div>
+
+            <h3>CSS3</h3>
+
+            <p>
+                Responsive layouts, Flexbox, Grid, transitions,
+                animations and modern UI design.
+            </p>
+
+        </article>
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                ☕
+            </div>
+
+            <h3>Java</h3>
+
+            <p>
+                Object-oriented programming, Swing GUI,
+                inheritance and polymorphism.
+            </p>
+
+        </article>
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                🐍
+            </div>
+
+            <h3>Python</h3>
+
+            <p>
+                Programming fundamentals, file handling,
+                inventory systems and problem solving.
+            </p>
+
+        </article>
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                📱
+            </div>
+
+            <h3>Responsive Design</h3>
+
+            <p>
+                Mobile-first layouts that work across
+                desktops, tablets and phones.
+            </p>
+
+        </article>
+
+        <article class="skill-card">
+
+            <div class="skill-icon">
+                💡
+            </div>
+
+            <h3>Problem Solving</h3>
+
+            <p>
+                Breaking complex problems into manageable
+                solutions through logical thinking.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     CONTACT SECTION
+========================================== -->
+
+<section id="contact">
+
+    <div class="title">
+
+        <h2>Contact Me</h2>
+
+        <p>
+            I'd love to hear from you!
+        </p>
+
+    </div>
+
+    <div class="contact-container">
+
+        <article class="contact-info">
+
+            <h3>Get In Touch</h3>
+
+            <p>
+                📧 Email:
+                youremail@example.com
+            </p>
+
+            <p>
+                📍 Location:
+                Nepal
+            </p>
+
+            <p>
+                💼 Available for learning,
+                collaboration and projects.
+            </p>
+
+            <p>
+                Thank you for visiting my portfolio.
+                Feel free to send a message using
+                the contact form.
+            </p>
+
+        </article>
+
+        <div class="contact-form">
+
+            <form>
+
+                <label for="name">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required>
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label for="message">
+                    Message
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message..."
+                    required></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+</main>
+
+<footer>
+
+    <p>
+        &copy; 2026 Your Name. All Rights Reserved.
+    </p>
+
+    <p>
+        Designed with ❤️ using only HTML5 & CSS3.
+    </p>
+
+</footer>
+
+<!-- ==========================================
+     END OF WEBSITE
+========================================== -->
+
+</body>
+
+</html>
